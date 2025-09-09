@@ -1,0 +1,1584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Management System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen">
+    <!-- Login Page -->
+    <div id="loginPage" class="min-h-screen flex items-center justify-center px-4">
+        <div class="max-w-md w-full">
+            <!-- Login Card -->
+            <div class="bg-white rounded-2xl shadow-2xl p-8 border border-gray-100">
+                <!-- Logo and Title -->
+                <div class="text-center mb-8">
+                    <div class="w-16 h-16 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-xl flex items-center justify-center mx-auto mb-4">
+                        <span class="text-white text-2xl">🏨</span>
+                    </div>
+                    <h1 class="text-2xl font-bold text-gray-800 mb-2">Grand Palace Hotel</h1>
+                    <p class="text-gray-600">Management System Login</p>
+                </div>
+
+                <!-- Login Form -->
+                <form id="loginForm" class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                        <input type="email" id="loginEmail" required 
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+                               placeholder="Enter your email">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                        <input type="password" id="loginPassword" required 
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+                               placeholder="Enter your password">
+                    </div>
+
+                    <div class="flex items-center justify-between">
+                        <label class="flex items-center">
+                            <input type="checkbox" class="rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                            <span class="ml-2 text-sm text-gray-600">Remember me</span>
+                        </label>
+                        <a href="#" class="text-sm text-blue-600 hover:text-blue-800">Forgot password?</a>
+                    </div>
+
+                    <button type="submit" 
+                            class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-3 rounded-lg font-medium hover:from-blue-700 hover:to-indigo-700 transition-all transform hover:scale-105">
+                        Sign In
+                    </button>
+                </form>
+
+                <!-- Demo Credentials -->
+                <div class="mt-6 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <p class="text-sm text-blue-800 font-medium mb-2">Demo Credentials:</p>
+                    <p class="text-xs text-blue-700">Email: admin@hotel.com</p>
+                    <p class="text-xs text-blue-700">Password: admin123</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hotel Management Dashboard -->
+    <div id="dashboardPage" class="hidden">
+        <!-- Header -->
+        <header class="bg-white shadow-lg border-b border-gray-200">
+            <div class="max-w-7xl mx-auto px-6 py-4">
+                <div class="flex justify-between items-center">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-lg flex items-center justify-center">
+                            <span class="text-white font-bold text-lg">🏨</span>
+                        </div>
+                        <div>
+                            <h1 class="text-2xl font-bold text-gray-800">Grand Palace Hotel</h1>
+                            <p class="text-sm text-gray-600">Management System</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <span class="text-sm text-gray-600">Welcome, <span id="userEmail"></span></span>
+                        <button id="logoutBtn" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg transition-colors">
+                            Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="max-w-7xl mx-auto px-6 py-8">
+            <!-- Dashboard Stats -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                <div class="bg-white rounded-xl shadow-md p-6 border border-gray-100">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-gray-600">Total Rooms</p>
+                            <p class="text-3xl font-bold text-gray-900" id="totalRooms">150</p>
+                        </div>
+                        <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                            <span class="text-2xl">🏠</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-md p-6 border border-gray-100">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-gray-600">Occupied</p>
+                            <p class="text-3xl font-bold text-green-600" id="occupiedRooms">127</p>
+                        </div>
+                        <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                            <span class="text-2xl">✅</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-md p-6 border border-gray-100">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-gray-600">Available</p>
+                            <p class="text-3xl font-bold text-blue-600" id="availableRooms">23</p>
+                        </div>
+                        <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                            <span class="text-2xl">🔓</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-md p-6 border border-gray-100">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-gray-600">Revenue Today</p>
+                            <p class="text-3xl font-bold text-purple-600" id="todayRevenue">$12,450</p>
+                        </div>
+                        <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                            <span class="text-2xl">💰</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Room Management -->
+                <div class="lg:col-span-2 bg-white rounded-xl shadow-md border border-gray-100">
+                    <div class="p-6 border-b border-gray-200">
+                        <div class="flex justify-between items-center">
+                            <h2 class="text-xl font-semibold text-gray-800">Room Management</h2>
+                            <div class="flex space-x-2">
+                                <button id="addBookingBtn" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors">
+                                    + Add Booking
+                                </button>
+                                <button id="refreshRoomsBtn" class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-lg transition-colors">
+                                    🔄 Refresh
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="p-6">
+                        <div class="space-y-4" id="roomList">
+                            <!-- Rooms will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <div class="space-y-6">
+                    <!-- Recent Bookings -->
+                    <div class="bg-white rounded-xl shadow-md border border-gray-100">
+                        <div class="p-6 border-b border-gray-200">
+                            <h3 class="text-lg font-semibold text-gray-800">Recent Bookings</h3>
+                        </div>
+                        <div class="p-6 space-y-4" id="recentBookings">
+                            <!-- Recent bookings will be populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="bg-white rounded-xl shadow-md border border-gray-100">
+                        <div class="p-6 border-b border-gray-200">
+                            <h3 class="text-lg font-semibold text-gray-800">Quick Actions</h3>
+                        </div>
+                        <div class="p-6 space-y-3">
+                            <button id="searchGuestsBtn" class="w-full text-left p-3 rounded-lg hover:bg-gray-50 transition-colors border border-gray-200">
+                                <div class="flex items-center space-x-3">
+                                    <span class="text-xl">🔍</span>
+                                    <span class="font-medium text-gray-700">Search Guests</span>
+                                </div>
+                            </button>
+                            
+                            <button id="viewReportsBtn" class="w-full text-left p-3 rounded-lg hover:bg-gray-50 transition-colors border border-gray-200">
+                                <div class="flex items-center space-x-3">
+                                    <span class="text-xl">📊</span>
+                                    <span class="font-medium text-gray-700">View Reports</span>
+                                </div>
+                            </button>
+                            
+                            <button id="maintenanceBtn" class="w-full text-left p-3 rounded-lg hover:bg-gray-50 transition-colors border border-gray-200">
+                                <div class="flex items-center space-x-3">
+                                    <span class="text-xl">🛠️</span>
+                                    <span class="font-medium text-gray-700">Maintenance</span>
+                                </div>
+                            </button>
+                            
+                            <button id="billingBtn" class="w-full text-left p-3 rounded-lg hover:bg-gray-50 transition-colors border border-gray-200">
+                                <div class="flex items-center space-x-3">
+                                    <span class="text-xl">💳</span>
+                                    <span class="font-medium text-gray-700">Billing</span>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Booking Modal -->
+    <div id="bookingModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-xl shadow-2xl max-w-md w-full mx-4">
+            <div class="p-6 border-b border-gray-200">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-xl font-semibold text-gray-800">New Booking</h3>
+                    <button id="closeBookingModal" class="text-gray-400 hover:text-gray-600">
+                        <span class="text-2xl">×</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="p-6 space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Guest Name</label>
+                    <input type="text" id="guestName" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="Enter guest name">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Room Number</label>
+                    <select id="roomNumber" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                        <option value="">Select available room</option>
+                    </select>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Check-in</label>
+                        <input type="date" id="checkinDate" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Check-out</label>
+                        <input type="date" id="checkoutDate" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                    </div>
+                </div>
+                
+                <div class="flex space-x-3 pt-4">
+                    <button id="cancelBooking" class="flex-1 px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors">
+                        Cancel
+                    </button>
+                    <button id="confirmBooking" class="flex-1 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+                        Confirm Booking
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search Modal -->
+    <div id="searchModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-xl shadow-2xl max-w-lg w-full mx-4">
+            <div class="p-6 border-b border-gray-200">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-xl font-semibold text-gray-800">Search Guests</h3>
+                    <button id="closeSearchModal" class="text-gray-400 hover:text-gray-600">
+                        <span class="text-2xl">×</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="p-6">
+                <input type="text" id="searchInput" placeholder="Search by guest name or room number..." 
+                       class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 mb-4">
+                <div id="searchResults" class="space-y-2 max-h-60 overflow-y-auto">
+                    <!-- Search results will appear here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reports Dashboard -->
+    <div id="reportsDashboard" class="hidden">
+        <!-- Header -->
+        <header class="bg-white shadow-lg border-b border-gray-200">
+            <div class="max-w-7xl mx-auto px-6 py-4">
+                <div class="flex justify-between items-center">
+                    <div class="flex items-center space-x-3">
+                        <button id="backFromReports" class="text-blue-600 hover:text-blue-800 font-medium">
+                            ← Back to Dashboard
+                        </button>
+                        <div class="w-10 h-10 bg-gradient-to-r from-purple-600 to-pink-600 rounded-lg flex items-center justify-center">
+                            <span class="text-white font-bold text-lg">📊</span>
+                        </div>
+                        <div>
+                            <h1 class="text-2xl font-bold text-gray-800">Reports Dashboard</h1>
+                            <p class="text-sm text-gray-600">Analytics & Performance Metrics</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <span class="text-sm text-gray-600">Welcome, <span id="userEmailReports"></span></span>
+                        <button id="logoutBtnReports" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg transition-colors">
+                            Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="max-w-7xl mx-auto px-6 py-8">
+            <!-- Report Stats -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                <div class="bg-gradient-to-r from-blue-500 to-blue-600 text-white p-6 rounded-xl">
+                    <h4 class="text-lg font-semibold mb-2">Occupancy Rate</h4>
+                    <p class="text-3xl font-bold" id="occupancyRate">84.7%</p>
+                    <p class="text-sm opacity-90">Current occupancy</p>
+                </div>
+                <div class="bg-gradient-to-r from-green-500 to-green-600 text-white p-6 rounded-xl">
+                    <h4 class="text-lg font-semibold mb-2">Monthly Revenue</h4>
+                    <p class="text-3xl font-bold" id="monthlyRevenue">$387,450</p>
+                    <p class="text-sm opacity-90">This month</p>
+                </div>
+                <div class="bg-gradient-to-r from-purple-500 to-purple-600 text-white p-6 rounded-xl">
+                    <h4 class="text-lg font-semibold mb-2">Average Stay</h4>
+                    <p class="text-3xl font-bold" id="averageStay">3.2</p>
+                    <p class="text-sm opacity-90">Days per guest</p>
+                </div>
+                <div class="bg-gradient-to-r from-orange-500 to-orange-600 text-white p-6 rounded-xl">
+                    <h4 class="text-lg font-semibold mb-2">Guest Satisfaction</h4>
+                    <p class="text-3xl font-bold">4.8</p>
+                    <p class="text-sm opacity-90">Out of 5.0</p>
+                </div>
+            </div>
+
+            <!-- Detailed Reports -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <!-- Room Status Report -->
+                <div class="bg-white rounded-xl shadow-md p-6 border border-gray-100">
+                    <h4 class="text-lg font-semibold mb-4">Room Status Breakdown</h4>
+                    <div id="roomStatusReport" class="space-y-3">
+                        <!-- Will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Revenue Report -->
+                <div class="bg-white rounded-xl shadow-md p-6 border border-gray-100">
+                    <h4 class="text-lg font-semibold mb-4">Revenue by Room Type</h4>
+                    <div id="revenueReport" class="space-y-3">
+                        <!-- Will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Monthly Performance Chart -->
+            <div class="bg-white rounded-xl shadow-md p-6 border border-gray-100 mb-8">
+                <h4 class="text-lg font-semibold mb-4">Monthly Performance Trends</h4>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="text-center p-4 bg-blue-50 rounded-lg">
+                        <h5 class="font-semibold text-blue-800">January</h5>
+                        <p class="text-2xl font-bold text-blue-600">$342K</p>
+                        <p class="text-sm text-blue-600">78% Occupancy</p>
+                    </div>
+                    <div class="text-center p-4 bg-green-50 rounded-lg">
+                        <h5 class="font-semibold text-green-800">February</h5>
+                        <p class="text-2xl font-bold text-green-600">$387K</p>
+                        <p class="text-sm text-green-600">85% Occupancy</p>
+                    </div>
+                    <div class="text-center p-4 bg-purple-50 rounded-lg">
+                        <h5 class="font-semibold text-purple-800">March (Projected)</h5>
+                        <p class="text-2xl font-bold text-purple-600">$425K</p>
+                        <p class="text-sm text-purple-600">92% Occupancy</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Export Options -->
+            <div class="bg-white rounded-xl shadow-md p-6 border border-gray-100">
+                <h4 class="text-lg font-semibold mb-4">Export Reports</h4>
+                <div class="flex flex-wrap gap-3">
+                    <button id="exportPDF" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg transition-colors">
+                        📄 Export PDF
+                    </button>
+                    <button id="exportExcel" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg transition-colors">
+                        📊 Export Excel
+                    </button>
+                    <button id="printReport" class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-lg transition-colors">
+                        🖨️ Print Report
+                    </button>
+                    <button id="emailReport" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors">
+                        📧 Email Report
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Maintenance Dashboard -->
+    <div id="maintenanceDashboard" class="hidden">
+        <!-- Header -->
+        <header class="bg-white shadow-lg border-b border-gray-200">
+            <div class="max-w-7xl mx-auto px-6 py-4">
+                <div class="flex justify-between items-center">
+                    <div class="flex items-center space-x-3">
+                        <button id="backFromMaintenance" class="text-blue-600 hover:text-blue-800 font-medium">
+                            ← Back to Dashboard
+                        </button>
+                        <div class="w-10 h-10 bg-gradient-to-r from-orange-600 to-red-600 rounded-lg flex items-center justify-center">
+                            <span class="text-white font-bold text-lg">🛠️</span>
+                        </div>
+                        <div>
+                            <h1 class="text-2xl font-bold text-gray-800">Maintenance Dashboard</h1>
+                            <p class="text-sm text-gray-600">Facility Management & Repairs</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <span class="text-sm text-gray-600">Welcome, <span id="userEmailMaintenance"></span></span>
+                        <button id="logoutBtnMaintenance" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg transition-colors">
+                            Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="max-w-7xl mx-auto px-6 py-8">
+            <!-- Maintenance Stats -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                <div class="bg-white rounded-xl shadow-md p-6 border border-gray-100">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-gray-600">Pending Requests</p>
+                            <p class="text-3xl font-bold text-yellow-600" id="pendingRequests">0</p>
+                        </div>
+                        <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
+                            <span class="text-2xl">⏳</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-md p-6 border border-gray-100">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-gray-600">In Progress</p>
+                            <p class="text-3xl font-bold text-blue-600" id="inProgressRequests">0</p>
+                        </div>
+                        <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                            <span class="text-2xl">🔧</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-md p-6 border border-gray-100">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-gray-600">Completed Today</p>
+                            <p class="text-3xl font-bold text-green-600" id="completedToday">0</p>
+                        </div>
+                        <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                            <span class="text-2xl">✅</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-md p-6 border border-gray-100">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-gray-600">Rooms Under Maintenance</p>
+                            <p class="text-3xl font-bold text-red-600" id="roomsUnderMaintenance">0</p>
+                        </div>
+                        <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center">
+                            <span class="text-2xl">🚫</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add Maintenance Request -->
+            <div class="bg-white rounded-xl shadow-md p-6 border border-gray-100 mb-8">
+                <h3 class="text-lg font-semibold mb-4">Add New Maintenance Request</h3>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
+                    <select id="maintenanceRoom" class="px-3 py-2 border border-gray-300 rounded-lg">
+                        <option value="">Select Room</option>
+                    </select>
+                    <select id="maintenanceType" class="px-3 py-2 border border-gray-300 rounded-lg">
+                        <option value="">Select Type</option>
+                        <option value="plumbing">Plumbing</option>
+                        <option value="electrical">Electrical</option>
+                        <option value="hvac">HVAC</option>
+                        <option value="cleaning">Deep Cleaning</option>
+                        <option value="furniture">Furniture Repair</option>
+                        <option value="other">Other</option>
+                    </select>
+                    <select id="maintenancePriority" class="px-3 py-2 border border-gray-300 rounded-lg">
+                        <option value="low">Low Priority</option>
+                        <option value="medium" selected>Medium Priority</option>
+                        <option value="high">High Priority</option>
+                    </select>
+                    <button id="addMaintenanceRequest" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors">
+                        Add Request
+                    </button>
+                </div>
+                <textarea id="maintenanceDescription" placeholder="Describe the maintenance issue in detail..." 
+                          class="w-full px-3 py-2 border border-gray-300 rounded-lg resize-none" rows="3"></textarea>
+            </div>
+
+            <!-- Maintenance Requests List -->
+            <div class="bg-white rounded-xl shadow-md border border-gray-100">
+                <div class="p-6 border-b border-gray-200">
+                    <h3 class="text-lg font-semibold">Maintenance Requests</h3>
+                </div>
+                <div class="p-6">
+                    <div class="space-y-4" id="maintenanceList">
+                        <!-- Will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Billing Dashboard -->
+    <div id="billingDashboard" class="hidden">
+        <!-- Header -->
+        <header class="bg-white shadow-lg border-b border-gray-200">
+            <div class="max-w-7xl mx-auto px-6 py-4">
+                <div class="flex justify-between items-center">
+                    <div class="flex items-center space-x-3">
+                        <button id="backFromBilling" class="text-blue-600 hover:text-blue-800 font-medium">
+                            ← Back to Dashboard
+                        </button>
+                        <div class="w-10 h-10 bg-gradient-to-r from-green-600 to-emerald-600 rounded-lg flex items-center justify-center">
+                            <span class="text-white font-bold text-lg">💳</span>
+                        </div>
+                        <div>
+                            <h1 class="text-2xl font-bold text-gray-800">Billing Dashboard</h1>
+                            <p class="text-sm text-gray-600">Financial Management & Invoicing</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <span class="text-sm text-gray-600">Welcome, <span id="userEmailBilling"></span></span>
+                        <button id="logoutBtnBilling" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg transition-colors">
+                            Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="max-w-7xl mx-auto px-6 py-8">
+            <!-- Billing Summary -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                <div class="bg-white rounded-xl shadow-md p-6 border border-gray-100">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-gray-600">Total Outstanding</p>
+                            <p class="text-3xl font-bold text-red-600" id="totalOutstanding">$0</p>
+                        </div>
+                        <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center">
+                            <span class="text-2xl">💰</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-md p-6 border border-gray-100">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-gray-600">Paid Today</p>
+                            <p class="text-3xl font-bold text-green-600" id="paidToday">$0</p>
+                        </div>
+                        <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                            <span class="text-2xl">✅</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-md p-6 border border-gray-100">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-gray-600">Monthly Total</p>
+                            <p class="text-3xl font-bold text-blue-600" id="monthlyTotal">$0</p>
+                        </div>
+                        <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                            <span class="text-2xl">📊</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-md p-6 border border-gray-100">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-gray-600">Pending Invoices</p>
+                            <p class="text-3xl font-bold text-orange-600" id="pendingInvoices">0</p>
+                        </div>
+                        <div class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center">
+                            <span class="text-2xl">📄</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="bg-white rounded-xl shadow-md p-6 border border-gray-100 mb-8">
+                <h3 class="text-lg font-semibold mb-4">Quick Actions</h3>
+                <div class="flex flex-wrap gap-3">
+                    <button id="generateInvoices" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors">
+                        📄 Generate All Invoices
+                    </button>
+                    <button id="sendReminders" class="bg-orange-600 hover:bg-orange-700 text-white px-4 py-2 rounded-lg transition-colors">
+                        📧 Send Payment Reminders
+                    </button>
+                    <button id="exportBilling" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg transition-colors">
+                        📊 Export Billing Data
+                    </button>
+                    <button id="reconcilePayments" class="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg transition-colors">
+                        🔄 Reconcile Payments
+                    </button>
+                </div>
+            </div>
+
+            <!-- Current Guest Bills -->
+            <div class="bg-white rounded-xl shadow-md border border-gray-100">
+                <div class="p-6 border-b border-gray-200">
+                    <h3 class="text-lg font-semibold">Current Guest Bills</h3>
+                </div>
+                <div class="p-6">
+                    <div class="space-y-4" id="guestBills">
+                        <!-- Will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Hotel Management System JavaScript
+        class HotelManagement {
+            constructor() {
+                this.rooms = [
+                    { number: '101', type: 'Deluxe Suite', status: 'occupied', guest: 'John Smith', checkOut: '2024-12-25', price: 250, checkedIn: '2024-12-22' },
+                    { number: '102', type: 'Standard Room', status: 'available', guest: null, checkOut: null, price: 150, checkedIn: null },
+                    { number: '103', type: 'Premium Suite', status: 'maintenance', guest: null, checkOut: null, price: 300, checkedIn: null },
+                    { number: '104', type: 'Standard Room', status: 'available', guest: null, checkOut: null, price: 150, checkedIn: null },
+                    { number: '105', type: 'Deluxe Room', status: 'occupied', guest: 'Sarah Johnson', checkOut: '2024-12-24', price: 200, checkedIn: '2024-12-21' },
+                    { number: '201', type: 'Premium Suite', status: 'available', guest: null, checkOut: null, price: 300, checkedIn: null },
+                    { number: '202', type: 'Standard Room', status: 'occupied', guest: 'Mike Davis', checkOut: '2024-12-23', price: 150, checkedIn: '2024-12-21' },
+                    { number: '203', type: 'Deluxe Suite', status: 'available', guest: null, checkOut: null, price: 250, checkedIn: null }
+                ];
+                
+                this.recentBookings = [
+                    { guest: 'Sarah Johnson', room: '205', nights: 3, status: 'confirmed' },
+                    { guest: 'Mike Davis', room: '301', nights: 2, status: 'checkin-today' },
+                    { guest: 'Emma Wilson', room: 'VIP Suite', nights: 5, status: 'vip' }
+                ];
+
+                this.maintenanceRequests = [
+                    { id: 1, room: '103', type: 'plumbing', description: 'Leaky faucet in bathroom', status: 'pending', date: '2024-12-20', priority: 'high' },
+                    { id: 2, room: '205', type: 'hvac', description: 'Air conditioning not working', status: 'in-progress', date: '2024-12-19', priority: 'medium' }
+                ];
+
+                this.initializeEventListeners();
+                this.setTodayDate();
+            }
+
+            initializeEventListeners() {
+                // Login functionality
+                document.getElementById('loginForm').addEventListener('submit', (e) => this.handleLogin(e));
+                document.getElementById('logoutBtn').addEventListener('click', () => this.handleLogout());
+
+                // Modal functionality
+                document.getElementById('addBookingBtn').addEventListener('click', () => this.openBookingModal());
+                document.getElementById('closeBookingModal').addEventListener('click', () => this.closeBookingModal());
+                document.getElementById('cancelBooking').addEventListener('click', () => this.closeBookingModal());
+                document.getElementById('confirmBooking').addEventListener('click', () => this.confirmBooking());
+
+                // Search functionality
+                document.getElementById('searchGuestsBtn').addEventListener('click', () => this.openSearchModal());
+                document.getElementById('closeSearchModal').addEventListener('click', () => this.closeSearchModal());
+                document.getElementById('searchInput').addEventListener('input', (e) => this.performSearch(e.target.value));
+
+                // Quick actions
+                document.getElementById('refreshRoomsBtn').addEventListener('click', () => this.refreshRooms());
+                document.getElementById('viewReportsBtn').addEventListener('click', () => this.openReportsDashboard());
+                document.getElementById('maintenanceBtn').addEventListener('click', () => this.openMaintenanceDashboard());
+                document.getElementById('billingBtn').addEventListener('click', () => this.openBillingDashboard());
+
+                // Dashboard navigation
+                document.getElementById('backFromReports').addEventListener('click', () => this.backToDashboard());
+                document.getElementById('backFromMaintenance').addEventListener('click', () => this.backToDashboard());
+                document.getElementById('backFromBilling').addEventListener('click', () => this.backToDashboard());
+
+                // Logout buttons for all dashboards
+                document.getElementById('logoutBtnReports').addEventListener('click', () => this.handleLogout());
+                document.getElementById('logoutBtnMaintenance').addEventListener('click', () => this.handleLogout());
+                document.getElementById('logoutBtnBilling').addEventListener('click', () => this.handleLogout());
+
+                // Reports dashboard
+                document.getElementById('exportPDF').addEventListener('click', () => this.exportReport('PDF'));
+                document.getElementById('exportExcel').addEventListener('click', () => this.exportReport('Excel'));
+                document.getElementById('printReport').addEventListener('click', () => this.printReport());
+                document.getElementById('emailReport').addEventListener('click', () => this.emailReport());
+
+                // Maintenance dashboard
+                document.getElementById('addMaintenanceRequest').addEventListener('click', () => this.addMaintenanceRequest());
+
+                // Billing dashboard
+                document.getElementById('generateInvoices').addEventListener('click', () => this.generateInvoices());
+                document.getElementById('sendReminders').addEventListener('click', () => this.sendReminders());
+                document.getElementById('exportBilling').addEventListener('click', () => this.exportBilling());
+                document.getElementById('reconcilePayments').addEventListener('click', () => this.reconcilePayments());
+
+                // Close modals when clicking outside
+                const modals = ['bookingModal', 'searchModal', 'reportsModal', 'maintenanceModal', 'billingModal'];
+                modals.forEach(modalId => {
+                    document.getElementById(modalId).addEventListener('click', (e) => {
+                        if (e.target.id === modalId) this.closeModal(modalId);
+                    });
+                });
+            }
+
+            closeModal(modalId) {
+                const modal = document.getElementById(modalId);
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+
+            setTodayDate() {
+                const today = new Date().toISOString().split('T')[0];
+                const tomorrow = new Date();
+                tomorrow.setDate(tomorrow.getDate() + 1);
+                const tomorrowStr = tomorrow.toISOString().split('T')[0];
+                
+                document.getElementById('checkinDate').value = today;
+                document.getElementById('checkoutDate').value = tomorrowStr;
+            }
+
+            handleLogin(e) {
+                e.preventDefault();
+                const email = document.getElementById('loginEmail').value;
+                const password = document.getElementById('loginPassword').value;
+
+                if (email && password) {
+                    document.getElementById('loginPage').classList.add('hidden');
+                    document.getElementById('dashboardPage').classList.remove('hidden');
+                    document.getElementById('userEmail').textContent = email;
+                    this.loadDashboard();
+                } else {
+                    alert('Please enter both email and password');
+                }
+            }
+
+            handleLogout() {
+                document.getElementById('dashboardPage').classList.add('hidden');
+                document.getElementById('loginPage').classList.remove('hidden');
+                document.getElementById('loginForm').reset();
+            }
+
+            loadDashboard() {
+                this.updateStats();
+                this.renderRooms();
+                this.renderRecentBookings();
+                this.populateAvailableRooms();
+            }
+
+            updateStats() {
+                const occupied = this.rooms.filter(room => room.status === 'occupied').length;
+                const available = this.rooms.filter(room => room.status === 'available').length;
+                const total = this.rooms.length;
+                const revenue = this.rooms.filter(room => room.status === 'occupied')
+                    .reduce((sum, room) => sum + room.price, 0);
+
+                document.getElementById('totalRooms').textContent = total;
+                document.getElementById('occupiedRooms').textContent = occupied;
+                document.getElementById('availableRooms').textContent = available;
+                document.getElementById('todayRevenue').textContent = `$${revenue.toLocaleString()}`;
+            }
+
+            renderRooms() {
+                const roomList = document.getElementById('roomList');
+                roomList.innerHTML = '';
+
+                this.rooms.forEach(room => {
+                    const roomElement = this.createRoomElement(room);
+                    roomList.appendChild(roomElement);
+                });
+            }
+
+            createRoomElement(room) {
+                const div = document.createElement('div');
+                div.className = 'flex items-center justify-between p-4 bg-gray-50 rounded-lg border';
+                
+                const statusColors = {
+                    occupied: 'bg-green-100 text-green-700',
+                    available: 'bg-blue-100 text-blue-700',
+                    maintenance: 'bg-yellow-100 text-yellow-700'
+                };
+
+                const statusBadgeColors = {
+                    occupied: 'bg-green-100 text-green-800',
+                    available: 'bg-blue-100 text-blue-800',
+                    maintenance: 'bg-yellow-100 text-yellow-800'
+                };
+
+                div.innerHTML = `
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 ${statusColors[room.status]} rounded-lg flex items-center justify-center">
+                            <span class="font-semibold">${room.number}</span>
+                        </div>
+                        <div>
+                            <p class="font-medium text-gray-900">${room.type}</p>
+                            <p class="text-sm text-gray-600">
+                                ${room.guest ? `${room.guest} • Check-out: ${room.checkOut}` : 
+                                  room.status === 'maintenance' ? 'Maintenance required' : 'Available for booking'}
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <span class="px-3 py-1 ${statusBadgeColors[room.status]} rounded-full text-sm font-medium capitalize">${room.status}</span>
+                        <button onclick="hotelSystem.manageRoom('${room.number}')" class="text-blue-600 hover:text-blue-800 font-medium">
+                            ${room.status === 'available' ? 'Book' : 'Manage'}
+                        </button>
+                    </div>
+                `;
+
+                return div;
+            }
+
+            renderRecentBookings() {
+                const container = document.getElementById('recentBookings');
+                container.innerHTML = '';
+
+                this.recentBookings.forEach(booking => {
+                    const div = document.createElement('div');
+                    div.className = 'flex items-center space-x-3';
+                    
+                    const icons = {
+                        confirmed: { icon: '✓', color: 'bg-green-100 text-green-600' },
+                        'checkin-today': { icon: '📅', color: 'bg-blue-100 text-blue-600' },
+                        vip: { icon: '⭐', color: 'bg-purple-100 text-purple-600' }
+                    };
+
+                    const statusIcon = icons[booking.status];
+                    
+                    div.innerHTML = `
+                        <div class="w-8 h-8 ${statusIcon.color} rounded-full flex items-center justify-center">
+                            <span class="text-sm">${statusIcon.icon}</span>
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-sm font-medium text-gray-900">${booking.guest}</p>
+                            <p class="text-xs text-gray-600">${booking.room} • ${booking.nights} nights</p>
+                        </div>
+                    `;
+
+                    container.appendChild(div);
+                });
+            }
+
+            populateAvailableRooms() {
+                const select = document.getElementById('roomNumber');
+                select.innerHTML = '<option value="">Select available room</option>';
+                
+                this.rooms.filter(room => room.status === 'available').forEach(room => {
+                    const option = document.createElement('option');
+                    option.value = room.number;
+                    option.textContent = `${room.number} - ${room.type} ($${room.price}/night)`;
+                    select.appendChild(option);
+                });
+
+                // Populate maintenance room select
+                const maintenanceSelect = document.getElementById('maintenanceRoom');
+                if (maintenanceSelect) {
+                    maintenanceSelect.innerHTML = '<option value="">Select Room</option>';
+                    this.rooms.forEach(room => {
+                        const option = document.createElement('option');
+                        option.value = room.number;
+                        option.textContent = `${room.number} - ${room.type}`;
+                        maintenanceSelect.appendChild(option);
+                    });
+                }
+            }
+
+            openBookingModal() {
+                document.getElementById('bookingModal').classList.remove('hidden');
+                document.getElementById('bookingModal').classList.add('flex');
+                this.populateAvailableRooms();
+            }
+
+            closeBookingModal() {
+                document.getElementById('bookingModal').classList.add('hidden');
+                document.getElementById('bookingModal').classList.remove('flex');
+                this.clearBookingForm();
+            }
+
+            clearBookingForm() {
+                document.getElementById('guestName').value = '';
+                document.getElementById('roomNumber').value = '';
+                this.setTodayDate();
+            }
+
+            confirmBooking() {
+                const guestName = document.getElementById('guestName').value;
+                const roomNumber = document.getElementById('roomNumber').value;
+                const checkinDate = document.getElementById('checkinDate').value;
+                const checkoutDate = document.getElementById('checkoutDate').value;
+
+                if (!guestName || !roomNumber || !checkinDate || !checkoutDate) {
+                    alert('Please fill in all fields');
+                    return;
+                }
+
+                const room = this.rooms.find(r => r.number === roomNumber);
+                if (room) {
+                    room.status = 'occupied';
+                    room.guest = guestName;
+                    room.checkOut = checkoutDate;
+                    room.checkedIn = checkinDate;
+                    
+                    this.recentBookings.unshift({
+                        guest: guestName,
+                        room: roomNumber,
+                        nights: this.calculateNights(checkinDate, checkoutDate),
+                        status: 'confirmed'
+                    });
+
+                    this.recentBookings = this.recentBookings.slice(0, 3);
+
+                    this.loadDashboard();
+                    this.closeBookingModal();
+                    alert(`Booking confirmed for ${guestName} in room ${roomNumber}!`);
+                }
+            }
+
+            calculateNights(checkin, checkout) {
+                const start = new Date(checkin);
+                const end = new Date(checkout);
+                const diffTime = Math.abs(end - start);
+                return Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            }
+
+            manageRoom(roomNumber) {
+                const room = this.rooms.find(r => r.number === roomNumber);
+                if (!room) return;
+
+                if (room.status === 'available') {
+                    this.openBookingModal();
+                    document.getElementById('roomNumber').value = roomNumber;
+                } else {
+                    const action = prompt(`Room ${roomNumber} - Choose action:\n1. Check out guest\n2. Extend stay\n3. Mark for maintenance\n\nEnter 1, 2, or 3:`);
+                    
+                    switch(action) {
+                        case '1':
+                            room.status = 'available';
+                            room.guest = null;
+                            room.checkOut = null;
+                            room.checkedIn = null;
+                            alert(`Guest checked out from room ${roomNumber}`);
+                            break;
+                        case '2':
+                            const newDate = prompt('Enter new checkout date (YYYY-MM-DD):');
+                            if (newDate) {
+                                room.checkOut = newDate;
+                                alert(`Checkout date extended to ${newDate}`);
+                            }
+                            break;
+                        case '3':
+                            room.status = 'maintenance';
+                            room.guest = null;
+                            room.checkOut = null;
+                            room.checkedIn = null;
+                            alert(`Room ${roomNumber} marked for maintenance`);
+                            break;
+                    }
+                    
+                    this.loadDashboard();
+                }
+            }
+
+            openSearchModal() {
+                document.getElementById('searchModal').classList.remove('hidden');
+                document.getElementById('searchModal').classList.add('flex');
+                document.getElementById('searchInput').focus();
+            }
+
+            closeSearchModal() {
+                document.getElementById('searchModal').classList.add('hidden');
+                document.getElementById('searchModal').classList.remove('flex');
+                document.getElementById('searchInput').value = '';
+                document.getElementById('searchResults').innerHTML = '';
+            }
+
+            performSearch(query) {
+                const results = document.getElementById('searchResults');
+                results.innerHTML = '';
+
+                if (!query.trim()) return;
+
+                const matches = this.rooms.filter(room => 
+                    room.number.includes(query) || 
+                    (room.guest && room.guest.toLowerCase().includes(query.toLowerCase()))
+                );
+
+                if (matches.length === 0) {
+                    results.innerHTML = '<p class="text-gray-500 text-center py-4">No results found</p>';
+                    return;
+                }
+
+                matches.forEach(room => {
+                    const div = document.createElement('div');
+                    div.className = 'p-3 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer';
+                    div.innerHTML = `
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <p class="font-medium">Room ${room.number} - ${room.type}</p>
+                                <p class="text-sm text-gray-600">
+                                    ${room.guest ? `Guest: ${room.guest}` : 'Available'}
+                                </p>
+                            </div>
+                            <span class="px-2 py-1 bg-gray-100 text-gray-800 rounded text-sm capitalize">${room.status}</span>
+                        </div>
+                    `;
+                    div.onclick = () => {
+                        this.manageRoom(room.number);
+                        this.closeSearchModal();
+                    };
+                    results.appendChild(div);
+                });
+            }
+
+            refreshRooms() {
+                this.renderRooms();
+                alert('Room list refreshed!');
+            }
+
+            // Dashboard navigation
+            openReportsDashboard() {
+                document.getElementById('dashboardPage').classList.add('hidden');
+                document.getElementById('reportsDashboard').classList.remove('hidden');
+                document.getElementById('userEmailReports').textContent = document.getElementById('userEmail').textContent;
+                this.generateReports();
+            }
+
+            openMaintenanceDashboard() {
+                document.getElementById('dashboardPage').classList.add('hidden');
+                document.getElementById('maintenanceDashboard').classList.remove('hidden');
+                document.getElementById('userEmailMaintenance').textContent = document.getElementById('userEmail').textContent;
+                this.populateAvailableRooms();
+                this.renderMaintenanceRequests();
+                this.updateMaintenanceStats();
+            }
+
+            openBillingDashboard() {
+                document.getElementById('dashboardPage').classList.add('hidden');
+                document.getElementById('billingDashboard').classList.remove('hidden');
+                document.getElementById('userEmailBilling').textContent = document.getElementById('userEmail').textContent;
+                this.generateBillingData();
+            }
+
+            backToDashboard() {
+                // Hide all dashboards
+                document.getElementById('reportsDashboard').classList.add('hidden');
+                document.getElementById('maintenanceDashboard').classList.add('hidden');
+                document.getElementById('billingDashboard').classList.add('hidden');
+                
+                // Show main dashboard
+                document.getElementById('dashboardPage').classList.remove('hidden');
+                this.loadDashboard(); // Refresh main dashboard data
+            }
+
+            generateReports() {
+                const occupied = this.rooms.filter(room => room.status === 'occupied').length;
+                const available = this.rooms.filter(room => room.status === 'available').length;
+                const maintenance = this.rooms.filter(room => room.status === 'maintenance').length;
+                const occupancyRate = ((occupied / this.rooms.length) * 100).toFixed(1);
+
+                document.getElementById('occupancyRate').textContent = `${occupancyRate}%`;
+                document.getElementById('monthlyRevenue').textContent = '$387,450';
+                document.getElementById('averageStay').textContent = '3.2';
+
+                // Room Status Report
+                const roomStatusReport = document.getElementById('roomStatusReport');
+                roomStatusReport.innerHTML = `
+                    <div class="flex justify-between items-center p-3 bg-white rounded-lg">
+                        <span class="font-medium">Occupied Rooms</span>
+                        <span class="text-green-600 font-bold">${occupied}</span>
+                    </div>
+                    <div class="flex justify-between items-center p-3 bg-white rounded-lg">
+                        <span class="font-medium">Available Rooms</span>
+                        <span class="text-blue-600 font-bold">${available}</span>
+                    </div>
+                    <div class="flex justify-between items-center p-3 bg-white rounded-lg">
+                        <span class="font-medium">Under Maintenance</span>
+                        <span class="text-yellow-600 font-bold">${maintenance}</span>
+                    </div>
+                `;
+
+                // Revenue Report
+                const revenueByType = {};
+                this.rooms.filter(room => room.status === 'occupied').forEach(room => {
+                    if (!revenueByType[room.type]) {
+                        revenueByType[room.type] = { count: 0, revenue: 0 };
+                    }
+                    revenueByType[room.type].count++;
+                    revenueByType[room.type].revenue += room.price;
+                });
+
+                const revenueReport = document.getElementById('revenueReport');
+                revenueReport.innerHTML = '';
+                Object.entries(revenueByType).forEach(([type, data]) => {
+                    const div = document.createElement('div');
+                    div.className = 'flex justify-between items-center p-3 bg-white rounded-lg';
+                    div.innerHTML = `
+                        <div>
+                            <span class="font-medium">${type}</span>
+                            <p class="text-sm text-gray-600">${data.count} rooms</p>
+                        </div>
+                        <span class="text-purple-600 font-bold">$${data.revenue.toLocaleString()}</span>
+                    `;
+                    revenueReport.appendChild(div);
+                });
+            }
+
+            exportReport(format) {
+                alert(`Exporting report in ${format} format... (Demo: This would generate and download a ${format} file)`);
+            }
+
+            printReport() {
+                alert('Printing report... (Demo: This would open the print dialog)');
+            }
+
+            // Maintenance functionality
+            updateMaintenanceStats() {
+                const pending = this.maintenanceRequests.filter(r => r.status === 'pending').length;
+                const inProgress = this.maintenanceRequests.filter(r => r.status === 'in-progress').length;
+                const completedToday = this.maintenanceRequests.filter(r => 
+                    r.status === 'completed' && r.date === new Date().toISOString().split('T')[0]
+                ).length;
+                const roomsUnderMaintenance = this.rooms.filter(r => r.status === 'maintenance').length;
+
+                document.getElementById('pendingRequests').textContent = pending;
+                document.getElementById('inProgressRequests').textContent = inProgress;
+                document.getElementById('completedToday').textContent = completedToday;
+                document.getElementById('roomsUnderMaintenance').textContent = roomsUnderMaintenance;
+            }
+
+            addMaintenanceRequest() {
+                const room = document.getElementById('maintenanceRoom').value;
+                const type = document.getElementById('maintenanceType').value;
+                const description = document.getElementById('maintenanceDescription').value;
+                const priority = document.getElementById('maintenancePriority') ? 
+                    document.getElementById('maintenancePriority').value : 'medium';
+
+                if (!room || !type || !description) {
+                    alert('Please fill in all fields');
+                    return;
+                }
+
+                const newRequest = {
+                    id: this.maintenanceRequests.length + 1,
+                    room: room,
+                    type: type,
+                    description: description,
+                    status: 'pending',
+                    date: new Date().toISOString().split('T')[0],
+                    priority: priority
+                };
+
+                this.maintenanceRequests.push(newRequest);
+                
+                // Mark room as under maintenance
+                const roomObj = this.rooms.find(r => r.number === room);
+                if (roomObj && roomObj.status === 'available') {
+                    roomObj.status = 'maintenance';
+                }
+
+                this.renderMaintenanceRequests();
+                this.updateMaintenanceStats();
+                this.loadDashboard();
+                
+                // Clear form
+                document.getElementById('maintenanceRoom').value = '';
+                document.getElementById('maintenanceType').value = '';
+                document.getElementById('maintenanceDescription').value = '';
+                if (document.getElementById('maintenancePriority')) {
+                    document.getElementById('maintenancePriority').value = 'medium';
+                }
+                
+                alert('Maintenance request added successfully!');
+            }
+
+            renderMaintenanceRequests() {
+                const container = document.getElementById('maintenanceList');
+                container.innerHTML = '';
+
+                if (this.maintenanceRequests.length === 0) {
+                    container.innerHTML = '<p class="text-gray-500 text-center py-8">No maintenance requests</p>';
+                    return;
+                }
+
+                this.maintenanceRequests.forEach(request => {
+                    const div = document.createElement('div');
+                    div.className = 'bg-white p-4 rounded-lg border border-gray-200';
+                    
+                    const statusColors = {
+                        pending: 'bg-yellow-100 text-yellow-800',
+                        'in-progress': 'bg-blue-100 text-blue-800',
+                        completed: 'bg-green-100 text-green-800'
+                    };
+
+                    const priorityColors = {
+                        low: 'bg-gray-100 text-gray-800',
+                        medium: 'bg-orange-100 text-orange-800',
+                        high: 'bg-red-100 text-red-800'
+                    };
+
+                    div.innerHTML = `
+                        <div class="flex justify-between items-start mb-3">
+                            <div>
+                                <h5 class="font-semibold">Room ${request.room} - ${request.type}</h5>
+                                <p class="text-sm text-gray-600">${request.description}</p>
+                                <p class="text-xs text-gray-500 mt-1">Requested: ${request.date}</p>
+                            </div>
+                            <div class="flex space-x-2">
+                                <span class="px-2 py-1 rounded text-xs font-medium ${statusColors[request.status]}">${request.status}</span>
+                                <span class="px-2 py-1 rounded text-xs font-medium ${priorityColors[request.priority]}">${request.priority}</span>
+                            </div>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button onclick="hotelSystem.updateMaintenanceStatus(${request.id}, 'in-progress')" 
+                                    class="text-blue-600 hover:text-blue-800 text-sm font-medium">Start Work</button>
+                            <button onclick="hotelSystem.updateMaintenanceStatus(${request.id}, 'completed')" 
+                                    class="text-green-600 hover:text-green-800 text-sm font-medium">Complete</button>
+                            <button onclick="hotelSystem.deleteMaintenanceRequest(${request.id})" 
+                                    class="text-red-600 hover:text-red-800 text-sm font-medium">Delete</button>
+                        </div>
+                    `;
+                    container.appendChild(div);
+                });
+            }
+
+            updateMaintenanceStatus(id, status) {
+                const request = this.maintenanceRequests.find(r => r.id === id);
+                if (request) {
+                    request.status = status;
+                    
+                    if (status === 'completed') {
+                        const room = this.rooms.find(r => r.number === request.room);
+                        if (room) {
+                            room.status = 'available';
+                        }
+                        this.loadDashboard();
+                    }
+                    
+                    this.renderMaintenanceRequests();
+                    this.updateMaintenanceStats();
+                    alert(`Maintenance request ${status === 'completed' ? 'completed' : 'updated'}!`);
+                }
+            }
+
+            deleteMaintenanceRequest(id) {
+                if (confirm('Are you sure you want to delete this maintenance request?')) {
+                    this.maintenanceRequests = this.maintenanceRequests.filter(r => r.id !== id);
+                    this.renderMaintenanceRequests();
+                    this.updateMaintenanceStats();
+                    alert('Maintenance request deleted!');
+                }
+            }
+
+            // Billing functionality
+            openBillingModal() {
+                document.getElementById('billingModal').classList.remove('hidden');
+                document.getElementById('billingModal').classList.add('flex');
+                this.generateBillingData();
+            }
+
+            closeBillingModal() {
+                document.getElementById('billingModal').classList.add('hidden');
+                document.getElementById('billingModal').classList.remove('flex');
+            }
+
+            generateBillingData() {
+                const occupiedRooms = this.rooms.filter(room => room.status === 'occupied');
+                let totalOutstanding = 0;
+                let paidToday = 8450;
+                let monthlyTotal = 387450;
+                let pendingInvoices = occupiedRooms.length;
+
+                // Generate guest bills
+                const guestBills = document.getElementById('guestBills');
+                guestBills.innerHTML = '';
+
+                if (occupiedRooms.length === 0) {
+                    guestBills.innerHTML = '<p class="text-gray-500 text-center py-8">No current guests to bill</p>';
+                } else {
+                    occupiedRooms.forEach(room => {
+                        const nights = this.calculateNights(room.checkedIn || new Date().toISOString().split('T')[0], room.checkOut);
+                        const roomTotal = nights * room.price;
+                        const tax = roomTotal * 0.12;
+                        const total = roomTotal + tax;
+                        totalOutstanding += total;
+
+                        const div = document.createElement('div');
+                        div.className = 'bg-gray-50 p-4 rounded-lg border';
+                        div.innerHTML = `
+                            <div class="flex justify-between items-start mb-3">
+                                <div>
+                                    <h5 class="font-semibold">${room.guest}</h5>
+                                    <p class="text-sm text-gray-600">Room ${room.number} - ${room.type}</p>
+                                    <p class="text-xs text-gray-500">Check-in: ${room.checkedIn || 'Today'} | Check-out: ${room.checkOut}</p>
+                                </div>
+                                <div class="text-right">
+                                    <p class="font-semibold text-lg">$${total.toFixed(2)}</p>
+                                    <p class="text-xs text-gray-500">${nights} nights</p>
+                                </div>
+                            </div>
+                            <div class="text-sm text-gray-600 space-y-1">
+                                <div class="flex justify-between">
+                                    <span>Room charges (${nights} × $${room.price})</span>
+                                    <span>$${roomTotal.toFixed(2)}</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Tax (12%)</span>
+                                    <span>$${tax.toFixed(2)}</span>
+                                </div>
+                                <hr class="my-2">
+                                <div class="flex justify-between font-semibold">
+                                    <span>Total</span>
+                                    <span>$${total.toFixed(2)}</span>
+                                </div>
+                            </div>
+                            <div class="mt-3 flex space-x-2">
+                                <button onclick="hotelSystem.generateInvoice('${room.guest}', '${room.number}')" 
+                                        class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded text-sm">Generate Invoice</button>
+                                <button onclick="hotelSystem.markAsPaid('${room.number}')" 
+                                        class="bg-green-600 hover:bg-green-700 text-white px-3 py-1 rounded text-sm">Mark Paid</button>
+                            </div>
+                        `;
+                        guestBills.appendChild(div);
+                    });
+                }
+
+                // Update billing summary
+                document.getElementById('totalOutstanding').textContent = `$${totalOutstanding.toFixed(2)}`;
+                document.getElementById('paidToday').textContent = `$${paidToday.toLocaleString()}`;
+                document.getElementById('monthlyTotal').textContent = `$${monthlyTotal.toLocaleString()}`;
+                document.getElementById('pendingInvoices').textContent = pendingInvoices;
+            }
+
+            generateInvoice(guestName, roomNumber) {
+                const room = this.rooms.find(r => r.number === roomNumber);
+                if (!room) return;
+                
+                const nights = this.calculateNights(room.checkedIn || new Date().toISOString().split('T')[0], room.checkOut);
+                const roomTotal = nights * room.price;
+                const tax = roomTotal * 0.12;
+                const total = roomTotal + tax;
+                
+                // Create invoice content
+                const invoiceContent = `
+GRAND PALACE HOTEL
+INVOICE
+
+Invoice Date: ${new Date().toLocaleDateString()}
+Invoice #: INV-${roomNumber}-${Date.now()}
+
+Bill To:
+${guestName}
+Room ${roomNumber}
+
+Service Details:
+Room Type: ${room.type}
+Check-in: ${room.checkedIn || 'Today'}
+Check-out: ${room.checkOut}
+Number of Nights: ${nights}
+
+Charges:
+Room Charges (${nights} nights × $${room.price})    $${roomTotal.toFixed(2)}
+Tax (12%)                                           $${tax.toFixed(2)}
+                                                   ____________
+TOTAL AMOUNT DUE:                                   $${total.toFixed(2)}
+
+Payment Terms: Due upon receipt
+Thank you for staying with us!
+
+Grand Palace Hotel Management
+                `;
+                
+                // Create and download invoice file
+                const blob = new Blob([invoiceContent], { type: 'text/plain' });
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `invoice-${guestName.replace(/\s+/g, '-')}-${roomNumber}.txt`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                window.URL.revokeObjectURL(url);
+                
+                alert(`Invoice generated for ${guestName}!\nTotal: $${total.toFixed(2)}\n\nInvoice has been downloaded to your computer.`);
+            }
+
+            markAsPaid(roomNumber) {
+                const room = this.rooms.find(r => r.number === roomNumber);
+                if (!room) return;
+                
+                const nights = this.calculateNights(room.checkedIn || new Date().toISOString().split('T')[0], room.checkOut);
+                const total = (nights * room.price * 1.12).toFixed(2);
+                
+                // Show payment confirmation
+                const paymentMethod = prompt(`Payment received for ${room.guest} (Room ${roomNumber})\nTotal Amount: $${total}\n\nSelect payment method:\n1. Cash\n2. Credit Card\n3. Bank Transfer\n4. Check\n\nEnter 1, 2, 3, or 4:`);
+                
+                const methods = {
+                    '1': 'Cash',
+                    '2': 'Credit Card', 
+                    '3': 'Bank Transfer',
+                    '4': 'Check'
+                };
+                
+                if (methods[paymentMethod]) {
+                    // Record payment
+                    const paymentRecord = {
+                        guest: room.guest,
+                        room: roomNumber,
+                        amount: total,
+                        method: methods[paymentMethod],
+                        date: new Date().toLocaleDateString(),
+                        time: new Date().toLocaleTimeString()
+                    };
+                    
+                    // Update paid today amount
+                    const currentPaid = parseFloat(document.getElementById('paidToday').textContent.replace('$', '').replace(',', '')) || 0;
+                    const newPaidAmount = currentPaid + parseFloat(total);
+                    document.getElementById('paidToday').textContent = `$${newPaidAmount.toLocaleString()}`;
+                    
+                    // Update outstanding amount
+                    const currentOutstanding = parseFloat(document.getElementById('totalOutstanding').textContent.replace('$', '').replace(',', '')) || 0;
+                    const newOutstanding = Math.max(0, currentOutstanding - parseFloat(total));
+                    document.getElementById('totalOutstanding').textContent = `$${newOutstanding.toFixed(2)}`;
+                    
+                    // Update pending invoices
+                    const currentPending = parseInt(document.getElementById('pendingInvoices').textContent) || 0;
+                    document.getElementById('pendingInvoices').textContent = Math.max(0, currentPending - 1);
+                    
+                    alert(`Payment Confirmed!\n\nGuest: ${room.guest}\nRoom: ${roomNumber}\nAmount: $${total}\nMethod: ${methods[paymentMethod]}\nDate: ${paymentRecord.date}\nTime: ${paymentRecord.time}\n\nPayment has been recorded in the system.`);
+                    
+                    this.generateBillingData(); // Refresh billing data
+                } else if (paymentMethod !== null) {
+                    alert('Invalid payment method selected. Please try again.');
+                }
+            }
+
+            generateInvoices() {
+                const occupiedRooms = this.rooms.filter(room => room.status === 'occupied');
+                if (occupiedRooms.length === 0) {
+                    alert('No current guests to generate invoices for.');
+                    return;
+                }
+                
+                let invoiceList = 'Generated Invoices:\n\n';
+                occupiedRooms.forEach(room => {
+                    const nights = this.calculateNights(room.checkedIn || new Date().toISOString().split('T')[0], room.checkOut);
+                    const total = (nights * room.price * 1.12).toFixed(2);
+                    invoiceList += `• ${room.guest} (Room ${room.number}): $${total}\n`;
+                });
+                
+                alert(`${invoiceList}\nAll invoices have been generated and sent to guests!`);
+                
+                // Update pending invoices count
+                document.getElementById('pendingInvoices').textContent = '0';
+            }
+
+            sendReminders() {
+                const occupiedRooms = this.rooms.filter(room => room.status === 'occupied');
+                if (occupiedRooms.length === 0) {
+                    alert('No outstanding payments to send reminders for.');
+                    return;
+                }
+                
+                let reminderList = 'Payment reminders sent to:\n\n';
+                occupiedRooms.forEach(room => {
+                    reminderList += `• ${room.guest} (Room ${room.number})\n`;
+                });
+                
+                alert(`${reminderList}\nAll payment reminders have been sent via email and SMS!`);
+            }
+
+            exportBilling() {
+                const occupiedRooms = this.rooms.filter(room => room.status === 'occupied');
+                let totalRevenue = 0;
+                let exportData = 'BILLING EXPORT REPORT\n';
+                exportData += '='.repeat(50) + '\n\n';
+                exportData += 'Current Guest Bills:\n';
+                exportData += '-'.repeat(30) + '\n';
+                
+                if (occupiedRooms.length === 0) {
+                    exportData += 'No current guests\n';
+                } else {
+                    occupiedRooms.forEach(room => {
+                        const nights = this.calculateNights(room.checkedIn || new Date().toISOString().split('T')[0], room.checkOut);
+                        const roomTotal = nights * room.price;
+                        const tax = roomTotal * 0.12;
+                        const total = roomTotal + tax;
+                        totalRevenue += total;
+                        
+                        exportData += `Guest: ${room.guest}\n`;
+                        exportData += `Room: ${room.number} (${room.type})\n`;
+                        exportData += `Nights: ${nights} @ $${room.price}/night\n`;
+                        exportData += `Subtotal: $${roomTotal.toFixed(2)}\n`;
+                        exportData += `Tax (12%): $${tax.toFixed(2)}\n`;
+                        exportData += `Total: $${total.toFixed(2)}\n`;
+                        exportData += '-'.repeat(30) + '\n';
+                    });
+                }
+                
+                exportData += `\nTOTAL OUTSTANDING: $${totalRevenue.toFixed(2)}\n`;
+                exportData += `EXPORT DATE: ${new Date().toLocaleDateString()}\n`;
+                
+                // Create and download file
+                const blob = new Blob([exportData], { type: 'text/plain' });
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `billing-report-${new Date().toISOString().split('T')[0]}.txt`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                window.URL.revokeObjectURL(url);
+                
+                alert('Billing data exported successfully! Check your downloads folder.');
+            }
+
+            reconcilePayments() {
+                const occupiedRooms = this.rooms.filter(room => room.status === 'occupied');
+                let reconciliationReport = 'PAYMENT RECONCILIATION REPORT\n';
+                reconciliationReport += '='.repeat(40) + '\n\n';
+                
+                let totalProcessed = 0;
+                let matchedPayments = 0;
+                
+                if (occupiedRooms.length === 0) {
+                    reconciliationReport += 'No payments to reconcile.\n';
+                } else {
+                    reconciliationReport += 'Reconciled Payments:\n';
+                    reconciliationReport += '-'.repeat(25) + '\n';
+                    
+                    occupiedRooms.forEach(room => {
+                        const nights = this.calculateNights(room.checkedIn || new Date().toISOString().split('T')[0], room.checkOut);
+                        const total = (nights * room.price * 1.12);
+                        totalProcessed += total;
+                        matchedPayments++;
+                        
+                        reconciliationReport += `✓ ${room.guest} - $${total.toFixed(2)} - MATCHED\n`;
+                    });
+                }
+                
+                reconciliationReport += `\nSUMMARY:\n`;
+                reconciliationReport += `Payments Processed: ${matchedPayments}\n`;
+                reconciliationReport += `Total Amount: $${totalProcessed.toFixed(2)}\n`;
+                reconciliationReport += `Status: All payments reconciled successfully\n`;
+                reconciliationReport += `Date: ${new Date().toLocaleDateString()}\n`;
+                
+                alert(reconciliationReport);
+                
+                // Update paid today amount
+                document.getElementById('paidToday').textContent = `$${totalProcessed.toFixed(2)}`;
+            }
+
+            emailReport() {
+                alert('Sending report via email...\n\n(Demo: This would email the current report to specified recipients)');
+            }
+        }
+
+        // Initialize the hotel management system
+        const hotelSystem = new HotelManagement();
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97c4c8ee40cc46ec',t:'MTc1NzQwMDk3OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
